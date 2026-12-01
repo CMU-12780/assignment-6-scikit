@@ -34,6 +34,10 @@ Complete the `preprocess_data()` function to:
 - Split into training and testing sets (80/20)
 - Standardize features using StandardScaler
 
+Fit the scaler on the training set only, then transform both sets. Fitting it on all the data lets the test set leak into training.
+
+A Random Forest splits each feature at a threshold, so scaling does not change its predictions. Models that measure distances, such as k-NN and SVMs, need scaled features. This task practices the scaling step you will use with those models.
+
 ### Task 4: Model Training (25 points)
 Complete the `train_model()` function to train a Random Forest Regressor.
 
@@ -58,8 +62,6 @@ pytest test_main.py -v
 ## Files
 - `main.py` - Your implementation (complete the TODO sections)
 - `test_main.py` - Test cases for your implementation
-- `solution.py` - Reference solution (do not look until finished!)
-- `test_solution.py` - Tests for the solution
 
 ## Grading
 Your code must pass all tests in `test_main.py` to receive full credit.
